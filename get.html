@@ -37,7 +37,11 @@
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var play = 'https://play.google.com/store/apps/details?id=com.decreta.app';
+  // Ads link here with ?referrer=utm_source%3Dmeta... (Meta refuses Play links in Traffic campaigns); the referrer is
+  // passed on to Google Play, so Play Console still counts where the install came from.
+  var ref = new URLSearchParams(location.search).get('referrer');
+  var play = 'https://play.google.com/store/apps/details?id=com.decreta.app' + (ref ? '&referrer=' + encodeURIComponent(ref) : '');
+  document.getElementById('play').href = play;
   var appStore = APP_STORE_ID ? 'https://apps.apple.com/app/id' + APP_STORE_ID : '';
   var lang = (navigator.language || 'es').slice(0, 2);
   var soon = {
